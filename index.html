@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Ninja Shmup Portfolio</title>
+    <link rel="stylesheet" href="style.css?v=10">
+</head>
+
+<body>
+    <div id="error-log"
+        style="position: absolute; top:0; left:0; z-index:9999; color:red; background:black; font-family:monospace; font-size:14px; padding:10px; max-width:100%; word-wrap:break-word; max-height:300px; overflow-y:auto; display:none;">
+    </div>
+    <script>
+        window.onerror = function (message, source, lineno, colno, error) {
+            var log = document.getElementById('error-log');
+            log.style.display = 'block';
+            log.innerHTML += '에러 발생: ' + message + ' (line ' + lineno + ')<br>';
+        };
+    </script>
+    <div id="game-container">
+        <!-- The canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI overlay (HUD) -->
+        <div id="hud" class="hidden">
+            <div id="hud-top">
+                <div id="stage-info">STAGE 1</div>
+                <div><span id="collected-info">0</span> / 5 Clues</div>
+            </div>
+            <div id="hud-stats">
+                <div>HP: <span id="hp-bar">♥♥♥</span></div>
+                <div>PET LV: <span id="pet-level">1</span></div>
+                <div>ULT: <span id="ult-status">READY [X]</span></div>
+                <div>Score: <span id="score">0</span></div>
+            </div>
+        </div>
+
+        <!-- Start / Character Select Screen -->
+        <div id="char-select-screen" class="overlay">
+            <h1>자기소개서 게임</h1>
+            <p>방향키로 비행, [Z] 연사, [X] 폭탄 궁극기 사용!</p>
+            <h3>캐릭터를 선택하세요</h3>
+            <div class="char-cards">
+                <div class="card" id="btn-mandu">
+                    <h2>만두 (MANDU)</h2>
+                    <div class="icon-mandu"
+                        style="width:60px; height:60px; background:#bd3144; border-radius:10px; margin:0 auto 10px; background-image:url('mandoo_sprite.png?v=13'); background-size:cover;">
+                    </div>
+                    <p style="text-align:center;">기본 무기: 광자 에너지탄</p>
+                    <p style="text-align:center;">자동 펫: 귀여운 표창 고양이</p>
+                </div>
+                <div class="card" id="btn-lucky">
+                    <h2>럭키 (LUCKY)</h2>
+                    <div class="icon-lucky"
+                        style="width:60px; height:60px; background:#3164bd; border-radius:10px; margin:0 auto 10px; background-image:url('lucky_sprite.png?v=13'); background-size:cover;">
+                    </div>
+                    <p style="text-align:center;">기본 무기: 황금 수제버거</p>
+                    <p style="text-align:center;">자동 펫: 수호의 비검</p>
+                </div>
+                <div class="card" id="btn-professor" style="border: 2px solid #ffaa00; box-shadow: 0 0 15px #ffaa00;">
+                    <h2 style="color: #ffaa00;">배주호 교수님 (EVAL)</h2>
+                    <div class="icon-lucky"
+                        style="width:60px; height:60px; background:#ffaa00; border-radius:10px; margin:0 auto 10px; background-image:url('lucky_sprite.png?v=13'); background-size:cover; filter: hue-rotate(180deg);">
+                    </div>
+                    <p style="text-align:center; color: #ffcc00; font-weight: bold;">[광속 자기소개 패스]</p>
+                    <p style="text-align:center;">평가 제출 전용 모드<br>스테이지 자동 클리어</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stage Clear Modal -->
+        <div id="clear-modal" class="overlay hidden">
+            <h2 id="clear-title" style="color:#00ff00;">Target Destroyed!</h2>
+            <div id="unlocked-clue" class="clue-box"></div>
+            <button id="next-stage-btn">Next Stage</button>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="game-over-modal" class="overlay hidden">
+            <h2 style="color:red;">Mission Failed!</h2>
+            <button id="retry-btn">Retry Stage</button>
+        </div>
+
+        <!-- Final Summary Modal -->
+        <div id="final-modal" class="overlay hidden">
+            <h2 style="color:#ffcc00;">Congratulations! All Data Unlocked:</h2>
+            <div id="final-summary"></div>
+            <button id="restart-btn">Play Again</button>
+        </div>
+    </div>
+
+    <!-- We use normal JS, no modules, to avoid cache or CORS issues entirely -->
+    <script src="main.js?v=20318"></script>
+</body>
+
+</html>
